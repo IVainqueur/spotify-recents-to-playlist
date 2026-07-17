@@ -1,10 +1,18 @@
 import type { Metadata } from "next"
-import { Montserrat } from "next/font/google"
+import { Bricolage_Grotesque, Spline_Sans_Mono } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/Header"
 import Providers from "@/components/Providers"
 
-const montserrat = Montserrat({ subsets: ["latin"] })
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+})
+
+const splineMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-spline-mono",
+})
 
 export const metadata: Metadata = {
   title: "Spotify Recents 2 Playlist",
@@ -18,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={montserrat.className}>
+      <body className={`${bricolage.variable} ${splineMono.variable}`}>
         <Providers>
           <Header />
           {children}
